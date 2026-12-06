@@ -1,0 +1,88 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{A Nine-Dimensional Counterexample to Slater's Noncyclic 1-Skew Gray Code Conjecture}
+\author{Xiuzhi Yang}
+\date{December 6, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give an explicit Hamilton path of the binary nine-dimensional cube whose consecutive transition indices differ by exactly one. The path is specified by nine short transition words, and its coverage follows from three finite set partitions of the seven-dimensional cube. This refutes the noncyclic assertion, attributed to Slater, that no complete binary \(1\)-skew Gray code exists in any dimension \(n\geq 7\). The certificate is independently checkable by integer arithmetic without a search solver.
+\end{abstract}
+
+\section{Statement}
+Write \(Q_n\) for the graph on \(\{0,1\}^n\) in which two vertices are adjacent if they differ in exactly one coordinate. Number the coordinates along the path \(1,\ldots,n\). If \(d_t\) denotes the coordinate flipped on edge \(t\), a noncyclic \(1\)-skew code requires \(\lvert d_{t+1}-d_t\rvert=1\) for successive edges. There is no wraparound in the coordinate labels or in the sequence of transitions. Completeness means visiting every vertex exactly once. Himelfarb and Schwartz state the nonexistence conjecture for \(n\ge 7\) and distinguish its noncyclic interpretation in Section II \cite{HS}. The existence of a Hamilton path with this adjacent-transition condition is also posed in \cite{BGMV}.
+
+\begin{theorem}
+The graph \(Q_9\) has a complete noncyclic binary \(1\)-skew Gray code. The code below starts at \(0\) and ends at \(e_3+e_5+e_7\).
+\end{theorem}
+
+\section{Explicit certificate}
+Write a vertex as \((x_1,u,x_9)\), where \(u\in\{0,\ldots,127\}\) encodes coordinates 2 through 8, with coordinate 2 least significant. A direction \(d\in\{2,\ldots,8\}\) updates \(u\) by XOR with \(2^{d-2}\). Directions 1 and 9 change only the corresponding outer bit.
+
+The nine words are:
+\begin{verbatim}
+A  432345654567654565434567656787656765456787678
+B  876787654567656787656765434565456765456543234565432
+C  23456765432
+D  234565434567656787656765456787678
+E  234565456787678
+F  8767876543456787678
+G  87678765456765678765676543456543234565456765456543234565432
+H  23456543234565456765456543234565456787678
+I  2345654323456545676545654323456543456765678765676
+\end{verbatim}
+Use a superscript \(R\) to denote reversal of a word, and concatenate the following transitions, starting at the zero vertex:
+\[
+\begin{split}
+W={}&A\,9\,B\,1\,B^R\,9\,B\,1\,C\,1\,D\,9\,D^R\,1\\[-2pt]
+ &{}\quad E\,9\,F\,9\,G\,1\,H\,9\,H^R\,1\,I .
+\end{split}
+\]
+For each inner word \(J\), let \(S_J\) be the set obtained by recording its stated starting state and the state after each of its flips. The endpoints, sizes and exact bit masks \(M_J=\sum_{u\in S_J}2^u\) are as follows.
+\begin{center}
+\small
+\begin{tabular}{@{}crrrl@{}}
+\toprule
+Word & Start & End & Size & Hexadecimal mask \\ \midrule
+A&0&79&46&\texttt{8808888888088808aa2aaaaaaa2aaafb}\\
+B&79&23&52&\texttt{8808888888088808aa2aaaaaabfbabfb}\\
+C&23&55&12&\texttt{000000000000000001d1010001d10100}\\
+D&55&78&34&\texttt{440444444404440445d5455544044404}\\
+E&55&12&16&\texttt{100010001000100011d1111110001000}\\
+F&12&14&20&\texttt{50005000500050005000505550005000}\\
+G&14&71&60&\texttt{67f7677767f767f74404444444044404}\\
+H&71&76&42&\texttt{33f3333333f333f31000100010001000}\\
+I&71&42&50&\texttt{27f7277727f727f70404040004040404}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{proof}
+Within each of the nine words, successive digits differ by one. The stated endpoints match across the concatenation because each inserted outer flip keeps \(u\) unchanged. Every join across a direction 1 uses the triple \(2,1,2\); every join across a direction 9 uses \(8,9,8\). These checks also apply to the reversed words.
+
+Each mask can be obtained by starting with \(2^u\) at the listed start and OR-ing into it the bit \(2^u\) after each update. Its population count is the number of flips plus one, so no word repeats an inner vertex. The masks give three disjoint partitions of \(U=\{0,\ldots,127\}\):
+\[
+ S_A\sqcup S_C\sqcup S_F\sqcup S_I =
+ S_B\sqcup S_D\sqcup S_H =
+ S_B\sqcup S_E\sqcup S_G = U .
+\]
+For each group, the masks have pairwise zero AND and OR equal to \(2^{128}-1\). Tracking \((x_1,x_9)\) along \(W\), fibers \((0,0)\) and \((0,1)\) use the first and third partitions respectively, and fibers \((1,0)\) and \((1,1)\) each use the second. Reversal does not change an inner vertex set. All \(4\cdot128=512\) vertices are therefore visited exactly once. The final outer bits are both zero and the last inner state is \(42\), giving the integer vertex \(2\cdot42=84=2^2+2^4+2^6\) with coordinate 1 as the least significant bit.
+\end{proof}
+
+\paragraph{Verification and scope.}
+The repository supplies the expanded word, an independent full-cube replay and the finite fiber checks. The certificate accepts neither a repeated vertex nor a wraparound in adjacent coordinate labels. The two endpoints differ in three coordinates, so this witness cannot be closed by a single cube edge. The result does not classify other dimensions or decide the existence of a different cyclic code. No claim of priority is made.
+
+\section*{AI assistance}
+ChatGPT was used to assist the derivations.
+
+\section*{Review status}
+This manuscript has not been peer reviewed.
+
+\begin{thebibliography}{9}
+\bibitem{HS} G. S. Himelfarb and M. Schwartz, \emph{Improved constructions of skew-tolerant Gray codes}, arXiv:2411.08233, Section II. \url{https://arxiv.org/abs/2411.08233}
+\bibitem{BGMV} S. Brenner, P. Gregor, T. M\"utze, and F. Verciani, \emph{On minimum Venn diagrams}, 42nd International Symposium on Computational Geometry, LIPIcs 367 (2026), 21:1--21:19. \url{https://doi.org/10.4230/LIPIcs.SoCG.2026.21}
+\end{thebibliography}
+\end{document}
