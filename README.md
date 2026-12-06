@@ -10,4 +10,8 @@ The nine-dimensional binary cube admits a Hamilton path in which consecutive fli
 
 Run `python3 verify.py`. The verifier reconstructs all 512 vertices, checks all 510 consecutive flip pairs, and separately checks the proof's three inner-cube partitions. The last vertex is 84 with direction 1 as the least significant bit; it is three bits away from the start. This is a result about the noncyclic conjecture, not a classification of dimensions or a result about all cyclic codes.
 
+## High-dimensional follow-up
+
+[English paper, source and verification evidence](supplements/high-dimensional-codes/) for the ten-dimensional lower bounds (996 path vertices and 988 cycle vertices), the high-dimensional coverage lower bound of 3941/4096, and the certified finite obstructions. This does not resolve the existence of a complete code in dimension ten.
+
 ChatGPT was used to assist the derivations. This manuscript has not been peer reviewed.
