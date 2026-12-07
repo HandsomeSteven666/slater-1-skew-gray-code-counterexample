@@ -12,6 +12,8 @@ Run `python3 verify.py`. The verifier reconstructs all 512 vertices, checks all 
 
 ## High-dimensional follow-up
 
+[Latest English paper and reproducibility archive](supplements/iterated-insertions/): the iterated insertion gives a common asymptotic coverage lower bound of **35515/36864 (about 96.3406%)**. The new exclusions in dimensions ten and eleven apply only to specified matching families; complete higher-dimensional codes remain unclassified.
+
 [English paper, source and verification evidence](supplements/high-dimensional-codes/) for the ten-dimensional lower bounds (996 path vertices and 988 cycle vertices), the high-dimensional coverage lower bound of 3941/4096, and the certified finite obstructions. This does not resolve the existence of a complete code in dimension ten.
 
 ChatGPT was used to assist the derivations. This manuscript has not been peer reviewed.
