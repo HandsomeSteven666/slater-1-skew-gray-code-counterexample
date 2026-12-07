@@ -1,0 +1,3 @@
+f7dafcf49c62c45cc78e5b94183863c065527214d9f3e2364047311f87d72acd  iterated-insertions.pdf
+5d2f03e53e852b05a60c962cc57ee444300d66275ec687eb9a39b257851572ca  iterated-insertions.tex
+7921b513ab6c8cd2cff2f36c5b0da6b24cedbe1fce694df755df94a931ff7407  iterated-insertions-evidence.zip
