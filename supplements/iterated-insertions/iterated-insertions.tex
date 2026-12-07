@@ -1,0 +1,165 @@
+\documentclass[10pt]{article}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newenvironment{proof}[1][Proof]{\par\noindent\textit{#1.}\ }{\hfill\(\square\)\par\medskip}
+\makeatletter
+\def\@begintheorem#1#2{\trivlist\item[\hskip\labelsep{\bfseries #1 #2.}]\normalfont}
+\def\@opargbegintheorem#1#2#3{\trivlist\item[\hskip\labelsep{\bfseries #1 #2 (#3).}]\normalfont}
+\makeatother
+\newcommand{\rev}{\operatorname{rev}}
+\newcommand{\bits}{\{0,1\}}
+\title{Iterated Local Insertions in Binary 1-Skew Gray Codes}
+\author{Xiuzhi Yang}
+\date{December 7, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A binary Gray code is 1-skew if successive flips use adjacent coordinates in a fixed linear order. We augment the four-fiber construction of Himelfarb and Schwartz with a local eight-vertex insertion and an occupation invariant that guarantees new insertion sites at every stage. An explicit seventeen-dimensional seed gives a common lower bound \(35515/36864\) on the lower limits of maximal path and cycle coverage. We give finite bounds for both parities of the dimension and prove that this iterative construction, with any fixed admissible seed and the specified closing operations, cannot yield a complete code. We also exclude an explicit family of \(2^{32}\) ten-dimensional even matchings analytically and a family of \(2^{64}\) eleven-dimensional even matchings with finite certificates. These are family-specific obstructions, not a classification of dimensions admitting complete codes. The nine-dimensional noncyclic counterexample to Slater's conjecture remains a separate result.
+\end{abstract}
+
+\section{Definitions and main results}
+Write \(Q_n=\bits^n\) with coordinates \(1,\ldots,n\). Vertices are also represented by integers, so direction \(d\) flips bit \(2^{d-1}\). A 1-skew path is a list of distinct vertices with one-bit edges and \(|d_{i+1}-d_i|=1\) for successive flip indices. A 1-skew cycle includes the closing edge, and the same restriction applies also at the two turns incident to that edge. The coordinate order has no wraparound. Write \(L_n,C_n\) for the respective maximal vertex counts, with \(C_n=0\) when there is no cycle. A code is complete if its size is \(2^n\).
+
+The separate nine-dimensional witness \cite{yang9} refutes the noncyclic nonexistence assertion for all \(n\ge7\) recorded in the literature \cite{hir,venn}. It has 512 vertices and is not a cycle. The results below concern density, the behavior of a specific lift, and precise limitations on some completion strategies. The earlier finite constructions \(L_{10}\ge996\), \(C_{10}\ge988\) remain unchanged \cite{yangprev}. Making most turns of a Hamilton path legal, as in a related construction of Brenner et al.\ \cite{venn}, is a different objective from obtaining high coverage with every turn legal.
+
+\begin{theorem}[All-dimensional lower bounds]\label{thm:counts}
+Put \(c=35515/36864\). The following bounds hold in the indicated ranges:
+\[
+\begin{array}{lll}
+L_n\ge c2^n-\frac43n+\frac{100}9,& n\ge17,&n\equiv1\pmod2;\\
+L_n\ge c2^n-\frac83n+\frac{224}9,& n\ge18,&n\equiv0\pmod2;\\
+C_n\ge c2^n-\frac{16}3n+\frac{496}9,& n\ge19,&n\equiv1\pmod2;\\
+C_n\ge c2^n-\frac23n-\frac{1000}9,& n\ge20,&n\equiv0\pmod2.
+\end{array}
+\]
+In particular both \(\liminf_n L_n/2^n\) and \(\liminf_n C_n/2^n\) are at least \(c\).
+\end{theorem}
+
+\section{The four-fiber lift and insertion invariant}
+Let \(\ell\ge3\) and \(m=2\ell+3\). An admissible seed \(A=(a_0,\ldots,a_{s-1})\) is a legal path in \(Q_m\), starting at 0, with first and last directions \(m\) and 1. Its first \(\ell+3\) flips are \(m,m-1,\ldots,\ell+1\). Set
+\[
+h_j=\sum_{i=m-j}^{m-1}2^i,\qquad
+h=h_{\ell+2},\qquad
+f_j=h+\sum_{i=\ell-j}^{\ell-1}2^i\quad (1\le j\le\ell).
+\]
+The seed must avoid all \(f_j\). Put \(r=\ell-3\), define \(\phi_j(u)=h_j+2^{\ell-1}u\) for \(0\le j\le r\), and set
+\[
+H=\{0,32,48,56,64,96,112,120\},\qquad
+H_*=\{0,64,96,112,120\}.
+\]
+The \(\phi_j\) embed seven-dimensional faces with disjoint fixed higher-bit patterns. We impose two additional conditions: \(\phi_j(8),\phi_j(40),\phi_j(104),\phi_j(72)\) occur consecutively in that order or its reverse; and the occupied subset of \(\phi_j(H)\), pulled back to \(H\), is \(\{0\}\) for \(j<r\) and \(H_*\) for \(j=r\).
+
+\begin{lemma}[Local insertion]
+If the indicated four-point fragment occurs in an otherwise arbitrary legal path and the eight vertices of \(H\) are unoccupied in that face, one may add those eight vertices while preserving both external edges and legality.
+\end{lemma}
+\begin{proof}
+In local coordinates replace \((8,40,104,72)\) by
+\[
+(8,40,56,48,32,0,64,96,112,120,104,72).
+\]
+The new direction word is \((6,5,4,5,6,7,6,5,4,5,6)\), with the same first and last directions as \((6,7,6)\). The vertex list introduces exactly \(H\); reversal gives the other orientation. The seven active bits of the face are consecutive, so their global direction indices differ from the local ones by a common shift.
+\end{proof}
+
+\begin{lemma}[Inductive lift]\label{lem:lift}
+There is a legal cycle of size \(4s\) in \(Q_{m+2}\), and an admissible seed \(A^+\) there with parameter \(\ell+1\), the same occupation invariant, and size \(4s+8(\ell-3)\).
+\end{lemma}
+\begin{proof}
+The following is Construction E of \cite{hir} in integer coordinates, followed by the insertion. Put \(b=2^{m+1}\), \(A_*=(a_1,\ldots,a_{s-1})\), and concatenate the lists
+\[
+B=(0,\ 2A+b,\ 2\rev(A)+1+b,\ 2A+1,\ 2\rev(A_*)).
+\]
+The four choices of newly added low and high bit separate the copies. In the low-bit seams the turns come from \((2,1,2)\), and in the main high-bit seam from \((m+1,m+2,m+1)\). The final vertex \(2a_1\) closes to 0 in direction \(m+1\); its incoming direction is \(m\) and the outgoing direction at 0 is \(m+2\). This gives a legal cycle of size \(4s\).
+
+Remove the last \(\ell+1\) vertices \(2a_{\ell+1},\ldots,2a_1\) and append \(2f_1,\ldots,2f_\ell,2f_\ell+1\). The retained endpoint is \(2h\), entered in direction \(\ell+2\), and the new tail uses \(\ell+1,\ldots,1\). The projected tail lies in the old forbidden set, so is disjoint from the copied vertices. It preserves the size. The new forbidden set is \(b+2f_j\) for \(1\le j\le\ell\), together with \(b+2f_\ell+1\). This set is disjoint from the copied vertices by projection and from the new tail by the new high bit. The required descent is inherited at the start of the first copy.
+
+For \(1\le j\le r\), use the new face \(\psi_j(u)=2h_j+2^\ell u\) in the fourth copy. For \(j<r\) its only previously occupied member of \(H\) was the projected prefix vertex \(a_j\), now removed. For \(j=r\), the occupied values in \(H_*\) correspond to \(a_r,\ldots,a_{r+4}\), all removed since \(r+4=\ell+1\). The sole possible entry of the replacement tail into any of these faces is \(2f_1\) in the terminal face at local value 125, outside \(H\); the other tail points violate fixed-bit conditions. The four flank vertices survive because they are not on the deleted prefix. Thus each of these pairwise disjoint faces accepts the eight-vertex insertion. They have new high bit 0; the forbidden set and the initial descending segment away from 0 have high bit 1. Nothing changes at the external endpoints.
+
+For the new invariant faces with index at least 1, the high bit is 1 and projection identifies them with the old invariant faces, in order. They lie in the first whole copy, so the fragment order and exact occupancies persist. The new face with index 0 instead comes from the old index-0 face in the fourth copy with 0 restored. If \(r>0\), it still has just 0 from \(H\). If \(r=0\), the extra four values in \(H_*\) are removed with the prefix. In this case the tail avoids \(H\) as well: at \(2f_1\) the local value is 125, and the other final vertices do not lie in the face. No insertion takes place in the new zero face, because every \(\psi_j\) used above has nonzero fixed high bits. This proves the exact occupancy and consecutive-fragment condition at all next-level faces, including the boundary case \(\ell=3\).
+\end{proof}
+
+\section{Counts and a closing operation for even dimensions}
+Fix initial parameters \(m=2\ell_0+3\) and \(s=s_0\). With \(s_k=|A_k|\) after \(k\) applications of Lemma~\ref{lem:lift}, let \(q=8(3\ell_0-8)/9\). The recurrence and its solution are
+\[
+s_k=4s_{k-1}+8(k+\ell_0-4),\qquad
+s_k=(s+q)4^k-\tfrac83 k-q .
+\]
+The seed itself provides an odd-dimensional path. Doubling it in reverse and forward order across the next highest direction provides an even-dimensional path of size \(2s_k\), with seam through the old highest direction. The unmodified four-fiber cycle from \(A_{k-1}\) has size \(4s_{k-1}\) in dimension \(m+2k\).
+
+For even-dimensional cycles we use a finite connector. Assume that in \(Q_m\) there is a legal path \(P_0\) contained in the seed's vertex set, with the same endpoints and first and last directions, and with \(|P_0|=s-\delta\). Let \(T\) be a simple legal connector of \(t\) edges, starting at \(f_{\ell_0}\), with first and last directions 1 and \(m\). It avoids \(P_0\), ends at a vertex \(z\) outside the seed and forbidden set, and every vertex of \(T\) is nonzero modulo \(2^{\ell_0-1}\).
+
+\begin{proposition}[Even-dimensional closing]\label{prop:closing}
+Under these finite hypotheses, for every \(k\ge1\) there is a legal cycle in dimension \(m+2k+1\) with \(2(s_k-\delta+t+2k-1)\) vertices.
+\end{proposition}
+\begin{proof}
+Project any lifted vertex back to its \(m\) initial bits by \(\pi_k(v)=\lfloor v/2^k\rfloor\bmod 2^m\). One lift sends \(v\) to values of the form \(2v+u+2^{m+2k+1}w\) for new bits \(u,w\), preserving this projection. Each inserted vertex at level \(k\) is divisible by \(2^{\ell_0+k-1}\), hence projects to a multiple of \(2^{\ell_0-1}\). Ordinary new tail points project to the initial forbidden set. Other points project into the seed. Thus every lifted copy of \(z\) is vacant, and insertions cannot meet any fixed projection vertex of \(T\).
+
+For \(k\ge1\) define \(\eta_k=\sum_{i=m+k}^{m+2k-2}2^i\) and
+\[
+{\cal R}_k=\{u+2^k x+\eta_k : 0\le u<2^k,\ u\equiv1\pmod2,\ 0\le x<2^m\}.
+\]
+In this region the outermost low and high added bits are respectively 1 and 0, and the internal added high bits are 1. The outer bits select the third full copy; the inner high bits successively allow only the first or second full copy, not the truncated fourth copy or the inner tail. Accordingly the occupied vertices are precisely the copies of \(A_0\) in these fibers and the last vertex \(e_k=(2^k-1)+2^kf_{\ell_0}+\eta_k\). The current insertions have outer low bit 0, and any earlier insertion (including its replaced edge) has one of the specified inner high bits 0. Thus this region and its seed copies are unchanged by insertions. In particular \(x\mapsto1+2^kx+\eta_k\) is a consecutive forward copy of \(A_0\) (third outer copy, first inner copies). Replace it by the corresponding image of \(P_0\), which keeps the external interfaces.
+
+Starting at \(e_k\), add flips \((2,\ldots,k)\), then the directions of \(T\) shifted up by \(k\), then \((m+k+1,\ldots,m+2k)\). The first segment has constant projection \(f_{\ell_0}\) and lies in \({\cal R}_k\), where it meets no previous vertex except \(e_k\). The second lies in the selected copy's fiber and avoids \(P_0\). The last has the permanently vacant original projection \(z\). Since \(T\) is simple, the three segments meet each other only at the two required junctions. The first segment is empty for \(k=1\); in either case the turns at the junctions are legal by the endpoint directions of \(T\). This adds \(t+2k-1\) vertices and leaves a legal path with first and last directions both \(m+2k\). Take a reverse copy in the other layer of the next highest coordinate and join the two matching endpoints there. Both seams use the new highest direction next to the old highest direction, so this closes the stated cycle.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:counts}]
+The finite seed data specified in Section~\ref{sec:replay} give \((m,\ell_0,s)=(17,7,126264)\) and \((\delta,t,z)=(76,27,1044)\); the connector avoids residue 0 modulo 64. Direct replay checks the full seed and the connector conditions. Hence \(q=104/9\) and \((s+q)/2^m=35515/36864\). Use \(s_k\) for odd paths, \(2s_k\) for even paths, \(4s_{k-1}\) for odd cycles, and Proposition~\ref{prop:closing} for even cycles. Substitution gives the displayed bounds. The linear error terms divided by \(2^n\) vanish.
+\end{proof}
+
+\section{Why this fixed-seed construction cannot be complete}
+\begin{proposition}\label{prop:limit}
+For every fixed admissible seed with the occupation invariant, the normalized seed counts converge to
+\[
+c_{\rm seed}=(s+q)/2^m\le1-\frac{48\ell_0-98}{9\,2^m}<1 .
+\]
+None of the path or cycle outputs above, including those from an arbitrary admissible finite connector, is complete in any of its applicable dimensions.
+\end{proposition}
+\begin{proof}
+Write \(d_0=2^m-s\). The \(\ell_0-3\) nonterminal faces give seven vacancies each and the terminal face gives three. The forbidden set contributes \(\ell_0\) other vacancies: its first point has terminal-face local value 125 and its other points fail the fixed low-bit condition. Thus \(d_0\ge8\ell_0-18\), so \(d_0-q\ge(48\ell_0-98)/9>0\). The formula for \(s_k\) gives the limit and positive deficits \(d_k=(d_0-q)4^k+\tfrac83k+q\) at every level. The odd cycles and doubled even paths inherit positive deficits. For the connector, its \(t+1\) vertices are disjoint from \(P_0\), so \(t+1\le d_0+\delta\). The pre-closing path has deficit
+\[
+d_k+\delta-t-2k+1\ge(d_0-q)(4^k-1)+\tfrac23 k+2>0 .
+\]
+The closing operation doubles that deficit.
+\end{proof}
+This is not a universal density upper bound. It does not rule out changing the seed along a sequence of dimensions or using another lift. More generally, if a fourfold lift makes \(g_k\) genuine additions at step \(k\), then \(d_k/4^k=d_0-\sum_{j=1}^k g_j/4^j\). Convergence to full density requires exhausting this exact budget. Even convergence to full density would not imply existence of complete codes in infinitely many dimensions.
+
+\section{Explicit matching obstructions}
+Fix an even-direction perfect matching \(M\) of a cube. Its odd compatibility graph contains an odd-direction edge precisely when its direction is adjacent to both even matching directions at the ends. It has degree at most two. An odd matching taken from this graph, together with \(M\), defines a full legal cycle exactly when their union is a single cycle; for a full legal path the odd matching leaves exactly two vertices uncovered and the union must be connected. The path statement only concerns even end directions. Write \(\kappa(M)\) for the smallest number of components in the union of \(M\) and a compatible perfect odd matching, or \(+\infty\) if there is none.
+
+\begin{theorem}[One-coordinate square switches]\label{thm:switch}
+Let \(m\ge3\) be odd. Assume the direction-\((m-1)\) edges of \(M\) are invariant under translation in direction \(m\), and \(\kappa(M)\ge3\). Copy \(M\) into the two layers of a new direction \(m+1\); independently, replace the two copies of any direction-\((m-1)\) edge by the other two sides of its square. No matching in this family extends to a complete legal path or cycle.
+\end{theorem}
+\begin{proof}
+The translating pairs of eligible old edges give disjoint three-dimensional blocks in directions \(m-1,m,m+1\). In a block with one square switched, the switched vertices have no compatible odd direction except \(m\). If no endpoint is in the block, the mandatory direction-\(m\) edges complete a closed eight-cycle using the even matching. If both squares are switched, two disjoint four-cycles are forced except where an odd edge is omitted. Each omitted edge uses up two path endpoints; both four-cycles cannot be opened. Cycles therefore allow no switches, and with no switches the layers are disconnected.
+
+For a path, at most two single switches can occur, each requiring an endpoint in its block. The compatible odd edges cannot cross the new even coordinate, so each layer has an even number of unmatched vertices. Both endpoints lie in one layer, leaving a perfect odd matching in the other. Restore the at most two switched old-direction edges in that latter layer. Its odd matching is compatible with the restored \(M\), since the direction set for a switched vertex was narrowed to \(m\); hence the restored union has at least three components, or was impossible if \(\kappa(M)=+\infty\). Removing again at most two restored edges leaves at least one closed component completely untouched. It has no edges crossing the new direction, which contradicts connectedness.
+\end{proof}
+
+\paragraph{Finite consequences.}
+For the specified nine-dimensional matching extracted from the counterexample, the odd compatibility graph is
+\(32P_4\sqcup24P_8\sqcup8C_{12}\sqcup2C_{16}\sqcup2C_{32}\), where subscripts count vertices. The path components allow unique perfect matchings and the cycle components give \(2^{12}\) choices. Two independent finite checks give \(\kappa(M)=3\), and the 32 switchable edges are paired by direction 9. Thus Theorem~\ref{thm:switch} excludes all \(2^{32}\) ten-dimensional square-switch matchings. Independent enumeration also recovers sixteen complete nine-dimensional paths with this fixed \(M\) (among 3,276,800 near-perfect candidates), and no complete cycle. This is not a classification of nine-dimensional codes with other even matchings.
+
+For the eleven-dimensional result, copy the same \(M\) into the four layers of directions 10 and 11. In each direction-11 layer allow the 32 squares in directions 8 and 10 to switch independently. The proof for this \(2^{64}\)-member family is computer-assisted: the original compatibility components constrain the local states, and a locally forced closed component remains a proper component of the putative full code. The same-mode stage tests 65,536 reduced modes directly; the seven path exceptions and the three cycle exceptions are checked by closed components or certified connectivity cuts. In the last path representative the verifier checks 4,992 distinct endpoint pairs. For independent-layer modes, the separate certificate reconstructs 2,348 local two-layer states and 1,024 grouped graphs. Outside the final group only the neutral mode survives; the remaining states reduce to the same-mode exclusion or are disconnected. An independent cycle check proves the equality of the two switch patterns for any possible cycle. The full finite reduction, local support conditions and exceptional certificates are given in Chapters 3--4 of the technical supplement; the exact reconstruction commands appear below. These exclusions do not cover other even matchings, or paths having odd end directions.
+
+The supplement also studies a narrower four-layer product that uses only the old path's edges and two auxiliary directions. It verifies the finite short-prefix obstruction for two nine-dimensional words and 55 coordinate insertions per word using an exact four-vertex frontier, with separate path and cycle targets. In this model old cube chords are forbidden. Chapters 6--8 of the supplement give the fiber constraints, limitations of turn counts, and the prefix-model scope; none is a global higher-dimensional nonexistence theorem.
+
+\section{Reproducibility and scope}\label{sec:replay}
+The repository provides the complete technical supplement, finite input data and checkers, and lists exactly which conclusions each checker validates. The density seed and connector are \texttt{e17\_scan7.seed.json} and \texttt{e17\_scan7.transfer.json}; \texttt{verify\_density\_independent.py} regenerates the finite outputs. In dimensions 17 through 20 the representative path counts are \(126264\), \(252528\), \(505088\), and \(1010176\); the cycles have sizes \(505056\) and \(1010080\) in dimensions 19 and 20. These counts are lower bounds, not optima. Lemma~\ref{lem:lift} and Proposition~\ref{prop:closing}, rather than extrapolation from these examples, justify the infinite results. The matching data and independent exact checkers are described in the reproducibility index. Search logs with an unknown status do not enter any proof.
+
+The nine-dimensional counterexample to the noncyclic assertion stands independently. The present work does not settle existence of a complete path in dimension ten, the higher-dimensional cyclic existence question, the complete dimension set, or whether the optimum normalized coverage tends to one.
+
+\section*{AI disclosure and review status}
+ChatGPT was used to assist the derivations. This manuscript has not been peer reviewed.
+
+\begin{thebibliography}{9}
+\bibitem{hir} G. S. Himelfarb and M. Schwartz, Improved Constructions of Skew-Tolerant Gray Codes, \emph{IEEE Trans. Inf. Theory} 71 (2025), 8017--8028. \href{https://doi.org/10.1109/TIT.2025.3592490}{DOI}.
+\bibitem{venn} S. Brenner, P. Gregor, T. M\"utze and F. Verciani, On Minimum Venn Diagrams, \emph{SoCG 2026}, LIPIcs 367, Article 21. \href{https://doi.org/10.4230/LIPIcs.SoCG.2026.21}{DOI}.
+\bibitem{slater} P. J. Slater, Research problems 109 and 110, \emph{Discrete Math.} 76 (1989), 293--294. \href{https://doi.org/10.1016/0012-365X(89)90330-0}{DOI}.
+\bibitem{yang9} X. Yang, A Nine-Dimensional Counterexample to Slater's Noncyclic 1-Skew Gray Code Conjecture, preprint and data, December 2026. \href{https://github.com/HandsomeSteven666/slater-1-skew-gray-code-counterexample/tree/79da136654470c292fff851b5deb65da19868b21}{Repository snapshot}.
+\bibitem{yangprev} X. Yang, Dense Constructions and Finite Obstructions for Binary 1-Skew Gray Codes, preprint and data, December 2026. \href{https://github.com/HandsomeSteven666/slater-1-skew-gray-code-counterexample/tree/33a70bc7ffc41e764701d380b939ce5a6db12f72/supplements/high-dimensional-codes}{Repository snapshot}.
+\end{thebibliography}
+\end{document}
